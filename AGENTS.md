@@ -67,7 +67,7 @@ claude plugin install hyperframes@hyperframes
 hyperframes doctor
 ```
 
-Bei esbuild-Fehler: `npm install -g --allow-scripts=esbuild hyperframes`. Optionale Extras aus `hyperframes doctor` (TTS, MusicGen, Docker) dürfen fehlen.
+Ohne Plugin-Installation gehen auch die Kopien im Repo: `for s in skills/hyperframes/*/; do cp -R "$s" ~/.claude/skills/; done` (ohne die Beispiel-Sounds von `media-use`). Bei esbuild-Fehler: `npm install -g --allow-scripts=esbuild hyperframes`. Optionale Extras aus `hyperframes doctor` (TTS, MusicGen, Docker) dürfen fehlen.
 
 ## Schritt 5: /effects-Skill
 
@@ -77,7 +77,7 @@ git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/Documents/c
 ln -sfn ~/Documents/claude-skills/claude-video-effects ~/.claude/skills/effects
 ```
 
-Existiert der Ordner schon, nur `git -C ~/Documents/claude-skills/claude-video-effects pull` vorschlagen. Danach die Python-Abhängigkeiten nach dem `README.md` des Skills installieren (eigene venv, `requirements.txt`). Den Skill selbst nie verändern; projektspezifische Varianten laufen über [tools/effects-tweaks/fx_wrap.py](tools/effects-tweaks/fx_wrap.py), das in den jeweiligen Projektordner kopiert wird.
+Ohne Internet oder für genau den getesteten Stand: `cp -R skills/effects ~/.claude/skills/effects` (Kopie im Repo, ohne Vorschaubild). Existiert der Ordner schon, nur `git -C ~/Documents/claude-skills/claude-video-effects pull` vorschlagen. Danach die Python-Abhängigkeiten nach dem `README.md` des Skills installieren (eigene venv, `requirements.txt`). Den Skill selbst nie verändern; projektspezifische Varianten laufen über [tools/effects-tweaks/fx_wrap.py](tools/effects-tweaks/fx_wrap.py), das in den jeweiligen Projektordner kopiert wird.
 
 ## Schritt 6: Editor
 

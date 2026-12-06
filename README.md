@@ -17,6 +17,7 @@ Dieses Repo enthält die Doku, meinen Master-Prompt, die selbstgebauten Tools un
 5. [Der Schnitt-Workflow](#5-der-schnitt-workflow)
 6. [Bekannte Grenzen und Troubleshooting](#6-bekannte-grenzen-und-troubleshooting)
 7. [Sicherheit](#7-sicherheit)
+8. [Skills und Credits](#8-skills-und-credits)
 
 ---
 
@@ -79,6 +80,9 @@ Die Grundideen:
 │   ├── storyboard/           ← Storyboard-MCP-Server (Python stdlib) + HTML-Vorlage
 │   ├── concat-adapter/       ← stdio-Adapter für Concat
 │   └── effects-tweaks/       ← fx_wrap.py (pastel-word ohne Karte, slow-push tiefer)
+├── skills/
+│   ├── effects/              ← claude-video-effects (MIT), Stand 93140a9
+│   └── hyperframes/          ← HyperFrames-Skills (Apache 2.0), Stand 0.9.19
 └── scripts/
     ├── doctor.sh             ← prüft, was installiert ist und was fehlt
     ├── install-workspace.sh  ← legt ~/Movies/AI Editing an und kopiert Tools/Prompt hinein
@@ -89,30 +93,20 @@ Die Grundideen:
 
 ## 3. Benötigte Software
 
-Stand Dezember 2026, auf meinem Mac geprüft.
+Stand Dezember 2026, auf meinem Mac geprüft. Basics wie Homebrew, Node.js, Python 3.11+ und Google Chrome werden vorausgesetzt.
 
 | Software | Version bei mir | Wofür | Installation |
 | --- | --- | --- | --- |
-| macOS auf Apple Silicon | Darwin 25 | mlx-whisper und MediaPipe sind auf Apple Silicon schnell | – |
 | Claude Code | aktuell halten (`claude update`) | Agent, MCP-Client | `curl -fsSL https://claude.ai/install.sh \| bash` |
-| Homebrew | – | Paketmanager | <https://brew.sh> |
-| Node.js | 26.x (min. 20) | HyperFrames, npx | `brew install node` |
-| Python | 3.13 (min. 3.11) | Storyboard-MCP, Concat-Adapter, /effects | `brew install python@3.13` oder python.org |
-| uv | – | Python-Tools isoliert installieren | `brew install uv` |
 | ffmpeg | 8.0.1 | Probe, Standbilder, HDR-Tonemapping | `brew install ffmpeg` |
-| whisper.cpp | 1.9.5 (`whisper-cli`) | Captions für HyperFrames | `brew install whisper-cpp` |
 | mlx-whisper | 0.4.3 | Transkript mit Wort-Zeitstempeln (Modell `small`) | `uv tool install mlx-whisper` |
-| Google Chrome | – | HyperFrames rendert über Chrome | Download |
+| whisper.cpp | 1.9.5 | Captions für HyperFrames | `brew install whisper-cpp` |
 | HyperFrames CLI | 0.9.19 | Motion Graphics, transparenter Render | `npm install -g hyperframes` |
-| HyperFrames Claude-Plugin | 0.9.19 | Skills `hyperframes`, `hyperframes-cli`, `-registry`, `media-use` … | `claude plugin marketplace add heygen-com/hyperframes` und `claude plugin install hyperframes@hyperframes` |
-| claude-video-effects | Commit `93140a9` (51 Effekte) | Skill `/effects` | `git clone https://github.com/Vibha-Ramprakash/claude-video-effects` |
-| **Editor A: Concat** | 0.2.8 getestet | Desktop-Editor mit eingebautem MCP (AGPL) | <https://github.com/jub0t/Concat/releases> → `/Applications` |
-| **Editor B: Meta Edits** | 454.0.0 | Mein aktueller Haupt-Editor | Mac App Store / Meta |
-| Edits-MCP-Bridge (`metapilot-native`) | – | ~270 Tools für Edits (Schnitt, Captions, Transkript, Beat-Marker, Export) | inoffizielle Bridge, URL + Token aus ihrer Companion-App |
+| **Editor A: Meta Edits** | 454.0.0 | Mein aktueller Haupt-Editor | Mac App Store / Meta |
+| Edits-MCP-Bridge (`metapilot-native`) | – | ~270 Tools für Edits | inoffizielle Bridge, URL + Token aus ihrer Companion-App |
+| **Editor B: Concat** | 0.2.8 getestet | Desktop-Editor mit eingebautem MCP | <https://github.com/jub0t/Concat/releases> |
 
-Hinweis: Concat ist gerade **nicht** in `/Applications` installiert, deshalb startet der `concat`-MCP aktuell nicht. Für Concat-Projekte zuerst neu installieren.
-
----
+Die Skills (HyperFrames, /effects) liegen im Repo unter [skills/](skills), siehe [Abschnitt 8](#8-skills-und-credits).
 
 ## 4. Einrichtung
 
@@ -140,18 +134,27 @@ Die Asset-Packs (SFX, Film Burns, Light Leaks …) sind lizenziert und nicht im 
 
 ### 4.3 HyperFrames und /effects
 
+Beide Skills liegen im Repo (ohne Mediendateien). Offizielle Installation, empfohlen, weil sie Updates und Beispiel-Sounds mitbringt:
+
 ```bash
 npm install -g hyperframes            # bei esbuild-Fehler: npm install -g --allow-scripts=esbuild hyperframes
 claude plugin marketplace add heygen-com/hyperframes
 claude plugin install hyperframes@hyperframes
 hyperframes doctor
 
-mkdir -p ~/Documents/claude-skills
 git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/Documents/claude-skills/claude-video-effects
 ln -s ~/Documents/claude-skills/claude-video-effects ~/.claude/skills/effects
 ```
 
-Für /effects die Python-Abhängigkeiten laut dessen `README.md`/`requirements.txt` installieren (MediaPipe, OpenCV).
+Offline oder auf genau dem getesteten Stand geht es auch aus dem Repo:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/effects ~/.claude/skills/effects
+for s in skills/hyperframes/*/; do cp -R "$s" ~/.claude/skills/; done
+```
+
+Für /effects danach die Python-Abhängigkeiten laut `skills/effects/README.md` installieren (`scripts/setup.sh`, MediaPipe, OpenCV).
 
 ### 4.4 MCP-Server registrieren
 
@@ -227,4 +230,17 @@ Kurzfassung, die vollständigen Regeln stehen in [workspace/CLAUDE.md](workspace
 
 ---
 
-Tools: [Claude Code](https://claude.com/claude-code), [Concat](https://github.com/jub0t/Concat), [HyperFrames](https://github.com/heygen-com/hyperframes), [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects), [mlx-whisper](https://github.com/ml-explore/mlx-examples), [whisper.cpp](https://github.com/ggerganov/whisper.cpp).
+## 8. Skills und Credits
+
+Dieses Setup steht auf der Arbeit anderer. Die Skills in [skills/](skills) sind unveränderte Kopien der Originale, jeweils mit ihrer Lizenz. Mediendateien (Beispiel-Sounds, Vorschaubilder) habe ich weggelassen, die kommen mit der offiziellen Installation.
+
+| Skill / Tool | Von | Lizenz | Im Repo |
+| --- | --- | --- | --- |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) und seine Skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling`) | HeyGen | Apache 2.0 | `skills/hyperframes/` (+ `LICENSE`) |
+| [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects) (`/effects`, 51 Effekte) | Vibha Ramprakash ([@vibha.in.progress](https://instagram.com/vibha.in.progress)) | MIT, Fonts OFL, Modelle siehe `models/NOTICE.md` | `skills/effects/` |
+| [Concat](https://github.com/jub0t/Concat) | jub0t | AGPL-3.0 | nur verlinkt |
+| [mlx-whisper](https://github.com/ml-explore/mlx-examples) | Apple ML Explore | MIT | nur verlinkt |
+| [whisper.cpp](https://github.com/ggerganov/whisper.cpp) | Georgi Gerganov | MIT | nur verlinkt |
+| [Claude Code](https://claude.com/claude-code) | Anthropic | – | nur verlinkt |
+
+Danke an alle! Wenn du die Skills nutzt, gib den Originalen einen Stern.

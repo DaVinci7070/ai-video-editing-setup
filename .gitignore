@@ -30,16 +30,15 @@
 *.drp
 
 # Lizenzierte Assets und Projektdaten
-Assets/
-assets/
-Projekte/
-Projects/
-Exports/
-_tests/
-temp_videos/
-proxies/
-storyboards/
-transcripts/
+/Assets/
+/Projekte/
+/Projects/
+/Exports/
+/_tests/
+/temp_videos/
+/proxies/
+/storyboards/
+/transcripts/
 
 # Laufzeitdateien
 sessions.json
