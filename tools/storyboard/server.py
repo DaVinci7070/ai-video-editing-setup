@@ -2,7 +2,7 @@
 """Storyboard MCP server (stdio, stdlib only).
 
 storyboard_show opens a local review page (127.0.0.1, random port) in the
-default browser. storyboard_wait_feedback blocks until Patrick presses
+default browser. storyboard_wait_feedback blocks until the user presses
 "Absenden" and returns his ratings and comments. Every storyboard and its
 feedback are saved as JSON in <projectDir>/storyboards/.
 """
@@ -274,7 +274,7 @@ def tool_show(args):
     if args.get("open", True):
         subprocess.Popen(["open", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return {"sessionId": sid, "url": url, "savedTo": sess["file"],
-            "next": "Call storyboard_wait_feedback with this sessionId. Patrick reviews in the browser and presses Absenden."}
+            "next": "Call storyboard_wait_feedback with this sessionId. The user reviews in the browser and presses Absenden."}
 
 
 def tool_wait(args):
@@ -295,7 +295,7 @@ def tool_wait(args):
 TOOLS = [
     {
         "name": "storyboard_show",
-        "description": "Opens a storyboard for Patrick in the browser (local page, 127.0.0.1) with font samples, colour swatches and 2-3 design variants per scene as 9:16 previews. He rates each variant (Like / Nein / Nehmen), comments per scene and presses Absenden. Returns sessionId and url; then call storyboard_wait_feedback. "
+        "description": "Opens a storyboard for the user in the browser (local page, 127.0.0.1) with font samples, colour swatches and 2-3 design variants per scene as 9:16 previews. He rates each variant (Like / Nein / Nehmen), comments per scene and presses Absenden. Returns sessionId and url; then call storyboard_wait_feedback. "
                        "storyboard: {title, format ('9:16'|'16:9'), summary, fonts:[{name, sample, role, file?}], colors (or palette):[{name, hex, role} | hex], "
                        "scenes:[{id, time (or timecode), beat, description (or summary), bg?, thumbnail? (absolute path to a still frame), sfx?, "
                        "variants:[{id, label, description, font, color, accent?, plate?, size (px in a ~200px wide preview), y (percent from top), anim ('pop'|'slide'|'fade'|'wipe'|'punch'), lines:[text, *accented words*], how (how it is built: Concat title_add / HyperFrames ...), previewHtml?}]}]}.",
@@ -312,7 +312,7 @@ TOOLS = [
     },
     {
         "name": "storyboard_wait_feedback",
-        "description": "Waits until Patrick presses Absenden on the storyboard page and returns his feedback: ratings per id ('like'|'dis'|'pick'), picked variant ids, comments per scene id and 'global', fontsApproved, paletteApproved, plus a readable text summary. Waits at most timeoutSeconds (default 45; keep it under 60 because MCP clients time out longer calls); on timeout returns status 'waiting', so call it again in a loop until status is 'received'.",
+        "description": "Waits until the user presses Absenden on the storyboard page and returns their feedback: ratings per id ('like'|'dis'|'pick'), picked variant ids, comments per scene id and 'global', fontsApproved, paletteApproved, plus a readable text summary. Waits at most timeoutSeconds (default 45; keep it under 60 because MCP clients time out longer calls); on timeout returns status 'waiting', so call it again in a loop until status is 'received'.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -352,7 +352,7 @@ def handle(msg):
         return reply(mid, {"protocolVersion": msg.get("params", {}).get("protocolVersion", PROTOCOL),
                            "capabilities": {"tools": {"listChanged": False}},
                            "serverInfo": {"name": "storyboard", "version": "1.0.0"},
-                           "instructions": "Show Patrick a storyboard before cutting in Concat: storyboard_show, then storyboard_wait_feedback, then apply the picked variants."})
+                           "instructions": "Show the user a storyboard before cutting in the editor: storyboard_show, then storyboard_wait_feedback, then apply the picked variants."})
     if method == "ping":
         return reply(mid, {})
     if method == "tools/list":

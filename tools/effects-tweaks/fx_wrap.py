@@ -1,7 +1,9 @@
 """Runs the effects skill with two project-specific tweaks (skill itself untouched):
 pastel-word without the follow card + cursor, slow-push anchored lower (shorts stay in frame)."""
 import os, sys
-SK = os.path.expanduser('~/Documents/claude-skills/claude-video-effects/scripts')
+SK = next((p for p in (os.path.expanduser('~/Documents/claude-skills/claude-video-effects/scripts'),
+                      os.path.expanduser('~/.claude/skills/effects/scripts')) if os.path.isdir(p)),
+          os.path.expanduser('~/.claude/skills/effects/scripts'))
 sys.path.insert(0, SK)
 import fx
 exec('''

@@ -1,6 +1,6 @@
 # AGENTS.md: Setup einrichten, Schritt für Schritt
 
-Diese Datei ist für einen Agent (Claude Code oder ähnlich), der das AI-Video-Editing-Setup auf einem Mac einrichtet. Architektur und Hintergrund stehen in [README.md](README.md).
+Diese Datei ist für einen Agent (Claude Code im Terminal oder im Code-Tab der Claude Desktop App), der das AI-Video-Editing-Setup auf einem Mac einrichtet. Architektur und Hintergrund stehen in [README.md](README.md).
 
 ## Grundregeln für den Agent
 
@@ -45,8 +45,10 @@ Das Modell `small` lädt beim ersten Lauf (einige hundert MB). Auf langsamer Lei
 
 ## Schritt 3: Arbeitsordner
 
+Frag vorher: neutrale Vorlage (Standard) oder der Beispiel-Master-Prompt mit Surf/Travel-Stil (`--example`)?
+
 ```bash
-./scripts/install-workspace.sh
+./scripts/install-workspace.sh            # oder: ./scripts/install-workspace.sh --example
 ```
 
 Prüfe danach:
@@ -121,6 +123,15 @@ Dann: "Bitte Claude Code neu starten und im Ordner `~/Movies/AI Editing` wieder 
 3. Transkript: kurzen Testclip vom Nutzer erfragen, mit `mlx_whisper --model mlx-community/whisper-small-mlx --word-timestamps True` transkribieren, erste 10 Wörter mit Zeiten zeigen.
 4. Editor: Testprojekt in `_tests/` anlegen, Titel "HELLO" 2 s, `preview_frame`, speichern, schließen.
 5. HyperFrames: 3-s-Lower-Third "SETUP OK" als transparentes ProRes 4444 `.mov` nach `_tests/` rendern und auf eigener Spur ins Testprojekt legen. Mit `preview_frame` prüfen, dass der Hintergrund transparent bleibt.
+
+## Schritt 8b: Claude-Desktop-Projekt (empfohlen für Einsteiger)
+
+Frag den Nutzer, ob er mit der Claude Desktop App arbeiten will (empfohlen, wenn er kein Terminal nutzt). Wenn ja, führ ihn durch diese Schritte, die er selbst in der App macht:
+
+1. Neues Projekt anlegen, z. B. "Social Media Editing".
+2. In die Projekt-Anweisungen den Inhalt von `~/Movies/AI Editing/CLAUDE.md` einfügen, oder nur den Verweis "Vor jedem Videoschnitt- oder Editing-Job zuerst ~/Movies/AI Editing/CLAUDE.md lesen und deren Regeln befolgen." (empfohlen, dann gibt es nur eine Quelle). Gib ihm den Text zum Kopieren.
+3. Den Ordner `~/Movies/AI Editing` als Arbeitsordner des Projekts freigeben.
+4. Einen neuen Chat im Projekt starten und den Smoke-Test aus Schritt 8 dort wiederholen.
 
 ## Schritt 9: Abschluss
 

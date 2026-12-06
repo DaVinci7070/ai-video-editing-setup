@@ -68,6 +68,14 @@ Diese Datei in jeder Schnitt-Session zuerst lesen. Asset-Details: `asset-index.m
 11. Export nur auf Zuruf.
 12. Likes/Dislikes nachtragen.
 
+## Storyboard-Tool
+
+1. Standbilder ziehen: `ffmpeg -ss <sek> -i <clip> -frames:v 1 <projekt>/storyboards/thumbs/<szene>.jpg`.
+2. `storyboard_show` mit `storyboard` und `projectDir` aufrufen, nur einmal pro Storyboard-Version (jeder Aufruf öffnet einen Tab).
+3. `storyboard_wait_feedback` mit der `sessionId` und höchstens 45 s Timeout aufrufen, wiederholen bis Feedback kommt.
+4. Auswerten: `picked`, `ratings` (like/dis/pick), `comments` (pro Szene und `global`), `fontsApproved`, `paletteApproved`.
+5. Alles liegt danach in `<projectDir>/storyboards/`.
+
 ## Changelog
 
 - <Datum>: Datei angelegt.

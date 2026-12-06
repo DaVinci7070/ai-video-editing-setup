@@ -1,12 +1,16 @@
 # AI Video Editing Setup
 
-Mein Setup, mit dem Claude Code kurze Surf- und Travel-Videos (Reels, TikToks, Shorts) vorschneidet: Rohschnitt, Captions, Titel, Sounddesign und Motion Graphics. Das Ergebnis ist immer ein **echtes, editierbares Projekt** in einem Editor (Concat oder Meta Edits), den Feinschliff mache ich selbst.
+🇬🇧 **English version: [README.en.md](README.en.md)**
+
+Mein Setup, mit dem Claude kurze Surf- und Travel-Videos (Reels, TikToks, Shorts) vorschneidet: Rohschnitt, Captions, Titel, Sounddesign und Motion Graphics. Das Ergebnis ist immer ein **echtes, editierbares Projekt** in einem Editor (Concat oder Meta Edits), den Feinschliff mache ich selbst.
 
 Dieses Repo enthält die Doku, meinen Master-Prompt, die selbstgebauten Tools und Skripte, um das Setup auf einem neuen Mac wieder aufzubauen. **Keine Videos, keine lizenzierten Assets, keine Tokens.**
 
 **Referenz-Edit**, so sieht ein Ergebnis aus diesem Setup aus: [Instagram Reel](https://www.instagram.com/reel/DferjFygIH8/)
 
-> Agent-Einrichtung: Ein Agent (Claude Code o. ä.) richtet das Setup mit [AGENTS.md](AGENTS.md) Schritt für Schritt ein. Einfach im Repo-Ordner `claude` starten und sagen: *"Richte das Setup nach AGENTS.md ein."*
+Ich arbeite dabei hauptsächlich in der **Claude Desktop App**: ein Projekt mit meinem Master-Prompt als Anweisungen, und jeder Schnitt-Job läuft dort als eigener Chat. Unter der Haube führt Claude Code auf dem Mac die Befehle aus (Whisper, HyperFrames, Editor-MCP). Das Terminal (`claude`) geht genauso, ist aber eher für Entwickler.
+
+> **Einrichtung per Agent:** [AGENTS.md](AGENTS.md) führt Claude Schritt für Schritt durch die Einrichtung. Repo herunterladen, in Claude Desktop (Code-Tab, Ordner = Repo) oder im Terminal mit `claude` öffnen und sagen: *"Richte das Setup nach AGENTS.md ein."*
 
 ---
 
@@ -28,7 +32,8 @@ Dieses Repo enthält die Doku, meinen Master-Prompt, die selbstgebauten Tools un
  Rohmaterial (/Volumes/SSD/<Reise>/<Spot>/, iPhone, DJI Action)
         │
         ▼
- Claude Code (Mac, optional per Remote Control vom Handy)
+ Claude Desktop: Projekt mit Master-Prompt, ein Chat pro Job
+ (führt Claude Code auf dem Mac aus; alternativ Terminal. Vom Handy über die Claude App)
         │  liest ──► ~/Movies/AI Editing/CLAUDE.md   (Regeln, Stil, Pfade, Likes/Dislikes)
         │            ~/Movies/AI Editing/asset-index.md (SFX- und FX-Bibliothek)
         │
@@ -68,14 +73,15 @@ Die Grundideen:
 
 ```
 .
-├── README.md                 ← diese Datei
+├── README.md                 ← diese Datei (Deutsch)
+├── README.en.md              ← English version
 ├── AGENTS.md                 ← Schritt-für-Schritt-Anleitung für einen Einrichtungs-Agent
 ├── CLAUDE.md                 ← verweist Claude Code auf AGENTS.md
 ├── .env.example              ← Platzhalter für Edits-MCP-URL und Token (echte Werte nur in .env)
 ├── .gitignore                ← Medien, Assets, .env, Caches bleiben draußen
 ├── workspace/
-│   ├── CLAUDE.md             ← mein aktueller Master-Prompt (Stand siehe Changelog darin)
-│   ├── CLAUDE.template.md    ← neutrale Vorlage für einen frischen Start
+│   ├── CLAUDE.md             ← mein eigener Master-Prompt als Beispiel (install-workspace.sh --example)
+│   ├── CLAUDE.template.md    ← neutrale Vorlage, Standard für neue Nutzer
 │   └── asset-index.md        ← Index meiner SFX/FX (nur Dateinamen, die Dateien selbst nicht)
 ├── tools/
 │   ├── storyboard/           ← Storyboard-MCP-Server (Python stdlib) + HTML-Vorlage
@@ -104,14 +110,24 @@ Stand Dezember 2026, auf meinem Mac geprüft. Basics wie Homebrew, Node.js, Pyth
 | whisper.cpp | 1.9.5 | Captions für HyperFrames | `brew install whisper-cpp` |
 | HyperFrames CLI | 0.9.19 | Motion Graphics, transparenter Render | `npm install -g hyperframes` |
 | **Editor A: Meta Edits** | 454.0.0 | Mein aktueller Haupt-Editor | Mac App Store / Meta |
-| Edits-MCP-Bridge (`metapilot-native`) | – | ~270 Tools für Edits | inoffizielle Bridge, URL + Token aus ihrer Companion-App |
+| Edits-MCP-Bridge (`metapilot-native`) | – | ~270 Tools für Edits | inoffizielle Bridge, URL + Token aus ihrer Companion-App. Ohne Bridge: Concat nutzen |
+| Claude Desktop | aktuell | Projekt + Chats (Weg A) | <https://claude.com/download> |
 | **Editor B: Concat** | 0.2.8 getestet | Desktop-Editor mit eingebautem MCP | <https://github.com/jub0t/Concat/releases> |
 
 Die Skills (HyperFrames, /effects) liegen im Repo unter [skills/](skills), siehe [Abschnitt 7](#7-skills-und-credits).
 
 ## 4. Einrichtung
 
-Der schnellste Weg ist ein Agent: im Repo `claude` starten und *"Richte das Setup nach AGENTS.md ein"* sagen. Von Hand geht es so:
+Es gibt zwei Wege, Claude zu benutzen. Die Installation (4.1 bis 4.5) ist für beide gleich, der Unterschied ist, wo du danach arbeitest:
+
+| | **Weg A: Claude Desktop (empfohlen für Einsteiger)** | Weg B: Terminal (Claude Code CLI) |
+| --- | --- | --- |
+| Für wen | Alle ohne Terminal-Erfahrung | Entwickler |
+| Wo der Master-Prompt lebt | Als **Projekt-Anweisungen** in einem Claude-Projekt, plus `~/Movies/AI Editing/CLAUDE.md` | `~/Movies/AI Editing/CLAUDE.md`, wird beim Start im Ordner automatisch geladen |
+| Ein Schnitt-Job | Neuer Chat im Projekt | `cd ~/Movies/AI\ Editing && claude` |
+| Vom Handy | Claude App, Projekt öffnen (Mac muss an sein) | Remote Control |
+
+Am einfachsten lässt du die Einrichtung von Claude machen: Repo herunterladen, in Claude Desktop im **Code-Tab** eine Session mit dem Repo-Ordner starten (oder im Terminal `claude` im Repo) und *"Richte das Setup nach AGENTS.md ein"* sagen. Von Hand geht es so:
 
 ### 4.1 Repo holen und prüfen
 
@@ -129,7 +145,7 @@ cd ~/Documents/Projects/ai-video-editing-setup
 ./scripts/install-workspace.sh
 ```
 
-Das legt `~/Movies/AI Editing/` mit `Assets/`, `Projekte/`, `Exports/`, `_tests/`, `_tools/` an, kopiert den Storyboard-Server nach `_tools/storyboard/`, den Concat-Adapter nach `~/.claude/mcp-adapters/concat-adapter/` und `workspace/CLAUDE.md` + `asset-index.md` in den Arbeitsordner. **Bestehende Dateien werden nie überschrieben**, das Skript legt dann eine `.new`-Datei daneben.
+Das legt `~/Movies/AI Editing/` mit `Assets/`, `Projekte/`, `Exports/`, `_tests/`, `_tools/` an, kopiert den Storyboard-Server nach `_tools/storyboard/`, den Concat-Adapter nach `~/.claude/mcp-adapters/concat-adapter/` und die neutrale Master-Prompt-Vorlage als `CLAUDE.md` in den Arbeitsordner. Mit `./scripts/install-workspace.sh --example` bekommst du stattdessen meinen eigenen Master-Prompt mit meinem Surf/Travel-Stil als Startpunkt. **Bestehende Dateien werden nie überschrieben**, das Skript legt dann eine `.new`-Datei daneben.
 
 Danach fehlt nur noch deine eigene Effects-Bibliothek (nächster Schritt).
 
@@ -213,9 +229,26 @@ Danach Claude Code neu starten und mit `/mcp` prüfen. Concat muss offen sein un
 
 Für Claude Desktop den `storyboard`- und `concat`-Eintrag analog in `~/Library/Application Support/Claude/claude_desktop_config.json` unter `mcpServers` eintragen.
 
-### 4.6 Smoke-Test
+### 4.6 Claude-Desktop-Projekt anlegen (Weg A)
 
-Im Arbeitsordner `claude` starten und:
+1. **Claude Desktop** installieren (<https://claude.com/download>) und anmelden. Der Code-Tab nutzt dieselben MCP-Server wie Claude Code, deshalb reicht Schritt 4.5.
+2. In Claude ein neues **Projekt** anlegen, z. B. "Social Media Editing".
+3. In die **Projekt-Anweisungen** den Master-Prompt einfügen: den kompletten Inhalt von `~/Movies/AI Editing/CLAUDE.md`. Alternativ nur einen Verweis, damit du die Datei nur an einer Stelle pflegst:
+
+   ```text
+   Vor jedem Videoschnitt- oder Editing-Job zuerst ~/Movies/AI Editing/CLAUDE.md
+   lesen und deren Regeln befolgen (Assets: ~/Movies/AI Editing/Assets, Storyboard
+   vor dem Schnitt, editierbare Elemente auf eigenen Spuren).
+   ```
+
+4. Dem Projekt den Ordner `~/Movies/AI Editing` als Arbeitsordner geben, damit Claude dort lesen und schreiben darf.
+5. Jeden Schnitt-Job als neuen Chat im Projekt starten, z. B. mit dem Brief aus Abschnitt 5. Die Mac-Apps (Edits oder Concat) müssen dabei offen sein.
+
+Wichtig: Wenn Claude nach Feedback deine Likes/Dislikes in `CLAUDE.md` nachträgt und du den Prompt in die Projekt-Anweisungen kopiert hast, kopier ihn ab und zu neu hinein. Mit der Verweis-Variante entfällt das.
+
+### 4.7 Smoke-Test
+
+Im Claude-Projekt einen neuen Chat starten (oder im Arbeitsordner `claude`) und:
 
 ```text
 Lies CLAUDE.md. Mach einen Smoke-Test: Transkribiere einen kurzen Testclip mit
