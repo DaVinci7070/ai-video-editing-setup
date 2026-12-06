@@ -1,0 +1,122 @@
+# AGENTS.md: Setup einrichten, Schritt für Schritt
+
+Diese Datei ist für einen Agent (Claude Code oder ähnlich), der das AI-Video-Editing-Setup auf einem Mac einrichtet. Architektur und Hintergrund stehen in [README.md](README.md).
+
+## Grundregeln für den Agent
+
+1. Arbeite die Schritte **der Reihe nach** ab. Nach jedem Schritt kurz berichten: was war schon da, was hast du installiert, was fehlt noch.
+2. **Frag vor jeder Installation**, die nicht in dieser Datei steht. Was hier steht, darfst du nach einem einmaligen "Ja" des Nutzers für den ganzen Ablauf installieren.
+3. **Nichts überschreiben.** Existiert eine Zieldatei schon (`CLAUDE.md`, `asset-index.md`, Server, Adapter), lass sie stehen und lege die neue Version als `<datei>.new` daneben. Unterschiede zeigen.
+4. **Keine Secrets anfassen oder ausgeben.** Den Edits-MCP-Token gibt der Nutzer selbst in `.env` ein. Lies ihn nie laut vor, schreib ihn in keine Datei außer `.env`, und committe `.env` nie.
+5. **Keine `sudo`-Befehle.** Wenn etwas Admin-Rechte braucht, gib dem Nutzer den Befehl.
+6. Wenn ein Befehl fehlschlägt, die aktuelle Doku des jeweiligen Projekts prüfen (Versionen ändern sich schnell), nicht raten.
+7. Nach dem Registrieren von MCP-Servern muss Claude Code **neu gestartet** werden. Sag das dem Nutzer und mach danach mit Schritt 8 weiter.
+
+## Schritt 0: Bestandsaufnahme
+
+```bash
+./scripts/doctor.sh
+```
+
+Zeig dem Nutzer die Tabelle. Frag danach einmal: "Soll ich alles Fehlende aus AGENTS.md installieren?" und welchen Editor er nutzen will: **Meta Edits** (aktueller Standard), **Concat** oder beide.
+
+## Schritt 1: Basis-Tools
+
+Nur installieren, was `doctor.sh` als fehlend meldet:
+
+```bash
+# Homebrew fehlt? Dem Nutzer den Befehl von https://brew.sh geben, nicht selbst ausführen.
+brew install node ffmpeg whisper-cpp uv
+brew install python@3.13        # nur wenn kein Python >= 3.11 da ist
+```
+
+Google Chrome muss installiert sein (HyperFrames rendert damit). Wenn nicht: Nutzer bitten, es zu installieren.
+
+Claude Code aktuell halten: `claude update`.
+
+## Schritt 2: Transkription
+
+```bash
+uv tool install mlx-whisper
+mlx_whisper --help | head -1
+```
+
+Das Modell `small` lädt beim ersten Lauf (einige hundert MB). Auf langsamer Leitung den Nutzer warnen.
+
+## Schritt 3: Arbeitsordner
+
+```bash
+./scripts/install-workspace.sh
+```
+
+Prüfe danach:
+
+- `~/Movies/AI Editing/CLAUDE.md` existiert (oder `CLAUDE.md.new` liegt daneben).
+- `~/Movies/AI Editing/_tools/storyboard/server.py` existiert.
+- `~/.claude/mcp-adapters/concat-adapter/adapter.py` existiert.
+
+Sag dem Nutzer: Die lizenzierten Asset-Packs (SFX, Film Burns, Light Leaks, Super 8 …) muss er selbst nach `~/Movies/AI Editing/Assets/sound effects/` und `.../video effects/` kopieren. Wenn sie da sind, `asset-index.md` neu schreiben: pro Ordner ein Abschnitt, jede Datei mit Dauer (`ffprobe`), Hinweis ob Video-FX einen Alpha-Kanal haben. Dateien nicht verschieben oder umbenennen.
+
+## Schritt 4: HyperFrames
+
+```bash
+npm install -g hyperframes
+hyperframes --version
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+hyperframes doctor
+```
+
+Bei esbuild-Fehler: `npm install -g --allow-scripts=esbuild hyperframes`. Optionale Extras aus `hyperframes doctor` (TTS, MusicGen, Docker) dürfen fehlen.
+
+## Schritt 5: /effects-Skill
+
+```bash
+mkdir -p ~/Documents/claude-skills ~/.claude/skills
+git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/Documents/claude-skills/claude-video-effects
+ln -sfn ~/Documents/claude-skills/claude-video-effects ~/.claude/skills/effects
+```
+
+Existiert der Ordner schon, nur `git -C ~/Documents/claude-skills/claude-video-effects pull` vorschlagen. Danach die Python-Abhängigkeiten nach dem `README.md` des Skills installieren (eigene venv, `requirements.txt`). Den Skill selbst nie verändern; projektspezifische Varianten laufen über [tools/effects-tweaks/fx_wrap.py](tools/effects-tweaks/fx_wrap.py), das in den jeweiligen Projektordner kopiert wird.
+
+## Schritt 6: Editor
+
+**Meta Edits:** muss installiert und beim Arbeiten offen sein. Die MCP-Bridge `metapilot-native` ist nicht offiziell. Frag den Nutzer nach URL und Token der Bridge (Standard-URL `http://127.0.0.1:19501/mcp`) und lass ihn beides selbst in `.env` eintragen:
+
+```bash
+cp -n .env.example .env
+open -e .env
+```
+
+**Concat:** Nutzer bitten, die macOS-Version von <https://github.com/jub0t/Concat/releases> nach `/Applications` zu legen. Danach in Concat **Settings → Automation → "Scripts and apps"** einschalten lassen. Prüfen:
+
+```bash
+test -x /Applications/Concat.app/Contents/MacOS/concat && echo ok
+```
+
+## Schritt 7: MCP-Server registrieren
+
+```bash
+./scripts/register-mcp.sh            # alle drei, metapilot-native nur wenn .env einen Token hat
+./scripts/register-mcp.sh --dry-run  # vorher anzeigen, ohne Token im Klartext
+```
+
+Das Skript entfernt vorhandene Einträge gleichen Namens nicht. Wenn ein Name schon existiert, meldet es das; frag den Nutzer, bevor du mit `claude mcp remove --scope user <name>` ersetzt.
+
+Dann: "Bitte Claude Code neu starten und im Ordner `~/Movies/AI Editing` wieder öffnen."
+
+## Schritt 8: Prüfen (nach dem Neustart)
+
+1. `/mcp`: `storyboard` verbunden, je nach Editor `metapilot-native` und/oder `concat` verbunden.
+2. Storyboard: `storyboard_show` mit einer Mini-Szene und `projectDir` = `~/Movies/AI Editing/_tests/setup-check`, dann `storyboard_wait_feedback` (max. 45 s, wiederholen).
+3. Transkript: kurzen Testclip vom Nutzer erfragen, mit `mlx_whisper --model mlx-community/whisper-small-mlx --word-timestamps True` transkribieren, erste 10 Wörter mit Zeiten zeigen.
+4. Editor: Testprojekt in `_tests/` anlegen, Titel "HELLO" 2 s, `preview_frame`, speichern, schließen.
+5. HyperFrames: 3-s-Lower-Third "SETUP OK" als transparentes ProRes 4444 `.mov` nach `_tests/` rendern und auf eigener Spur ins Testprojekt legen. Mit `preview_frame` prüfen, dass der Hintergrund transparent bleibt.
+
+## Schritt 9: Abschluss
+
+Kurze Tabelle an den Nutzer: Komponente, Status, Version. Offene Punkte (z. B. Assets fehlen noch, Concat nicht installiert) klar nennen. Nichts exportieren, nichts committen.
+
+## Wenn sich das Setup ändert
+
+Neue Tools, Pfade oder Regeln in `README.md`, dieser Datei und `workspace/CLAUDE.md` nachziehen. Den aktuellen Master-Prompt aus `~/Movies/AI Editing/CLAUDE.md` nach `workspace/CLAUDE.md` kopieren, bevor committet wird. Vor jedem Commit `git status` prüfen: keine `.env`, keine Medien, keine Assets.

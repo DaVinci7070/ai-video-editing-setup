@@ -1,0 +1,147 @@
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Storyboard mit Design-Varianten pro Key Point, Like/Dislike und Kommentarfeldern, die als Feedback an den Chat gehen.</h2>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anton&family=Bebas+Neue&family=Inter:wght@400;800&family=Permanent+Marker&family=Courier+Prime&family=Fraunces:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+.sb{--t1:var(--text-primary,#1f1e1d);--t2:var(--text-secondary,#5f5e5a);--bd:var(--border,rgba(0,0,0,.12));--s1:var(--surface-1,#f7f6f2);--s2:var(--surface-2,#fff);--ok:var(--text-success,#3B6D11);--no:var(--text-danger,#A32D2D);color:var(--t1);font-family:var(--font-sans,system-ui,sans-serif);padding:1rem 0}
+.sb h3{font-size:16px;font-weight:500;margin:1.5rem 0 .5rem}.sb .muted{color:var(--t2);font-size:13px}
+.sb .card{background:var(--s2);border:.5px solid var(--bd);border-radius:12px;padding:1rem 1.25rem;margin:0 0 12px}
+.sb .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.sb .phone{position:relative;aspect-ratio:9/16;max-width:240px;margin:0 auto;border-radius:12px;overflow:hidden;cursor:pointer}
+.sb .phone.wide{aspect-ratio:16/9;max-width:none}
+.sb .ov{position:absolute;left:6%;right:6%;text-align:center;line-height:1.05;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.sb .rate{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sb .rate button{flex:1;font-size:13px}
+.sb .rate button.on-pick{color:var(--text-accent,#185FA5);border-color:var(--text-accent,#185FA5)}.sb .rate button.on-like{color:var(--ok);border-color:var(--ok)}.sb .rate button.on-dis{color:var(--no);border-color:var(--no)}
+.sb textarea{width:100%;min-height:56px;font:inherit;font-size:14px;box-sizing:border-box;margin-top:8px}
+.sb .chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:var(--radius,8px);background:var(--s1);color:var(--t2);margin:0 4px 4px 0}
+.sb .sw{width:100%;height:44px;border-radius:var(--radius,8px);border:.5px solid var(--bd)}
+@keyframes a-pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes a-slide{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes a-fade{0%{opacity:0}100%{opacity:1}}
+@keyframes a-wipe{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes a-punch{0%{transform:scale(1.6);opacity:0}40%{transform:scale(.95);opacity:1}100%{transform:scale(1)}}
+.sb .anim-pop{animation:a-pop .6s ease-out both}.sb .anim-slide{animation:a-slide .6s ease-out both}.sb .anim-fade{animation:a-fade .8s ease-out both}.sb .anim-wipe{animation:a-wipe .7s ease-out both}.sb .anim-punch{animation:a-punch .45s ease-out both}
+</style>
+<div class="sb" id="sb"><p class="muted">Storyboard wird geladen…</p></div>
+<script>
+const STORYBOARD = {
+  "title": "Beispiel: Tanjung An Surf Short",
+  "format": "9:16",
+  "summary": "Hook auf der Welle, Anreise per Boot, Session, Rating am Ende.",
+  "fonts": [
+    {"id": "f1", "name": "Archivo Black", "css": "'Archivo Black'", "role": "Titel und Hook", "sample": "STOP WASTING HOURS"},
+    {"id": "f2", "name": "Anton", "css": "'Anton'", "role": "Alternative Titel", "sample": "ROUND 2"},
+    {"id": "f3", "name": "Inter ExtraBold", "css": "'Inter';font-weight:800", "role": "Captions", "sample": "this wave was insane"}
+  ],
+  "colors": [
+    {"id": "c1", "name": "Weiß", "hex": "#FFFFFF", "role": "Haupttext"},
+    {"id": "c2", "name": "Gelb", "hex": "#F5C531", "role": "Akzent, Captions"},
+    {"id": "c3", "name": "Schwarz", "hex": "#0B0B0B", "role": "Kontrast, Plates"}
+  ],
+  "scenes": [
+    {
+      "id": "s1", "time": "0:00-0:03", "beat": "Hook",
+      "description": "Take-off auf der Welle, Text knallt rein.",
+      "bg": "#0C447C",
+      "sfx": "Cinematic Impact.mp3 + Whoosh",
+      "variants": [
+        {"id": "s1a", "label": "A: Punch-in zentriert", "font": "'Archivo Black'", "color": "#FFFFFF", "accent": "#F5C531", "size": 30, "y": 38, "anim": "punch", "lines": ["THIS WAVE", "*BROKE ME*"], "how": "Concat title_add + keyframe scale"},
+        {"id": "s1b", "label": "B: Slide-up unten", "font": "'Anton'", "color": "#F5C531", "accent": "#FFFFFF", "size": 34, "y": 62, "anim": "slide", "lines": ["BEST WAVE", "*OF MY LIFE?*"], "how": "Concat title_add + keyframe offsetY"},
+        {"id": "s1c", "label": "C: Wipe mit Plate", "font": "'Archivo Black'", "color": "#0B0B0B", "accent": "#0B0B0B", "plate": "#F5C531", "size": 24, "y": 44, "anim": "wipe", "lines": ["DAY 3", "TANJUNG AN"], "how": "Concat title_add mit Background"}
+      ]
+    },
+    {
+      "id": "s2", "time": "0:03-0:08", "beat": "Location",
+      "description": "Boot fährt raus, Ort wird eingeblendet.",
+      "bg": "#085041",
+      "sfx": "Ocean waves 2.mp3 leise",
+      "variants": [
+        {"id": "s2a", "label": "A: Lower-Third", "font": "'Archivo Black'", "color": "#FFFFFF", "accent": "#F5C531", "size": 16, "y": 78, "anim": "slide", "lines": ["*TANJUNG AN*", "LOMBOK, INDONESIA"], "how": "Concat title_add"},
+        {"id": "s2b", "label": "B: Karte (HyperFrames)", "font": "'Courier Prime'", "color": "#FFFFFF", "accent": "#F5C531", "size": 14, "y": 70, "anim": "fade", "lines": ["KUTA → *TANJUNG AN*", "12 MIN BY BOAT"], "how": "HyperFrames Route-Map, ProRes 4444 auf Spur Grafiken"}
+      ]
+    }
+  ]
+};
+</script>
+<script>
+(function(){
+  const D = window.STORYBOARD_DATA || STORYBOARD, st = {};
+  const root = document.getElementById('sb');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const line = (t, accent) => esc(t).replace(/\*(.+?)\*/g, '<span style="color:' + accent + '">$1</span>');
+  const rateBtns = (id, pick) => '<div class="rate">' + (pick ? '<button data-r="pick" data-id="' + id + '"><i class="ti ti-check" aria-hidden="true"></i> Nehmen</button>' : '') + '<button data-r="like" data-id="' + id + '"><i class="ti ti-thumb-up" aria-hidden="true"></i> Like</button><button data-r="dis" data-id="' + id + '"><i class="ti ti-thumb-down" aria-hidden="true"></i> Nein</button></div>';
+  const wide = D.format === '16:9' ? ' wide' : '';
+  let s_thumb = null;
+  function phone(v, bg) {
+    const plate = v.plate ? 'background:' + v.plate + ';padding:6px 10px;display:inline-block;text-shadow:none;' : '';
+    const img = s_thumb ? 'background-image:url(' + s_thumb + ');background-size:cover;background-position:center;' : '';
+    if (v.previewHtml) return '<div class="phone' + wide + '" style="background:' + esc(bg || '#2C2C2A') + ';' + img + '">' + v.previewHtml + '</div>';
+    return '<div class="phone' + wide + '" data-replay style="background:' + esc(bg || '#2C2C2A') + ';' + img + '">' +
+      '<div class="ov anim-' + esc(v.anim || 'fade') + '" style="top:' + (v.y ?? 45) + '%;font-family:' + v.font + ';color:' + v.color + ';font-size:' + (v.size || 24) + 'px">' +
+      '<span style="' + plate + '">' + (v.lines || []).map(l => line(l, v.accent || v.color)).join('<br>') + '</span></div></div>';
+  }
+  let h = '<div class="card"><div style="font-size:18px;font-weight:500">' + esc(D.title) + '</div><div class="muted">' + esc(D.format) + ' · ' + esc(D.summary) + '</div><div class="muted" style="margin-top:6px">Vorschau anklicken spielt die Animation erneut ab.</div></div>';
+  h += '<h3>Fonts</h3><div class="grid">' + D.fonts.map(f => '<div class="card"><div style="font-family:' + f.css + ';font-size:22px;line-height:1.1">' + esc(f.sample) + '</div><div class="muted" style="margin-top:6px">' + [f.name, f.role].filter(Boolean).map(esc).join(' · ') + '</div>' + rateBtns(f.id) + '</div>').join('') + '</div>';
+  h += '<h3>Farben</h3><div class="grid">' + D.colors.map(c => '<div class="card"><div class="sw" style="background:' + c.hex + '"></div><div class="muted" style="margin-top:6px">' + [c.name === c.hex ? c.hex : c.name + ' ' + c.hex, c.role].filter(Boolean).map(esc).join(' · ') + '</div>' + rateBtns(c.id) + '</div>').join('') + '</div>';
+  D.scenes.forEach(s => {
+    h += '<h3>' + esc(s.time) + ' · ' + esc(s.beat) + '</h3><div class="muted" style="margin-bottom:8px">' + esc(s.description) + (s.sfx ? ' · SFX: ' + esc(s.sfx) : '') + '</div><div class="grid">' +
+      s.variants.map(v => { s_thumb = s.thumbUrl || null; return '<div class="card">' + phone(v, s.bg) + '<div style="font-size:14px;font-weight:500;margin-top:8px">' + esc(v.label) + '</div><div style="margin-top:4px"><span class="chip">' + esc(v.anim) + '</span><span class="chip">' + esc(v.how) + '</span></div>' + (v.description ? '<div class="muted" style="margin-top:4px">' + esc(v.description) + '</div>' : '') + rateBtns(v.id, true) + '</div>'; }).join('') +
+      '</div><textarea data-c="' + s.id + '" placeholder="Was soll bei ' + esc(s.beat) + ' anders sein?"></textarea>';
+  });
+  h += '<h3>Allgemein</h3><textarea data-c="global" placeholder="Tempo, Musik, was fehlt, was raus soll"></textarea><div style="display:flex;gap:8px;align-items:center;margin-top:12px"><button id="sb-send">Feedback an Claude senden ↗</button><button id="sb-copy">Kopieren</button><span id="sb-msg" class="muted"></span></div>';
+  root.innerHTML = h;
+
+  const KEY = 'sb:' + location.pathname + ':' + (D.title || '');
+  function persist() { try { const c = {}; root.querySelectorAll('textarea[data-c]').forEach(t => c[t.dataset.c] = t.value); localStorage.setItem(KEY, JSON.stringify({ st, c })); } catch (e) {} }
+  function paint(id) { root.querySelectorAll('[data-id="' + id + '"]').forEach(x => ['like','dis','pick'].forEach(k => x.classList.toggle('on-' + k, st[id] === k && x.dataset.r === k))); }
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) { Object.assign(st, saved.st || {}); Object.keys(st).forEach(paint); root.querySelectorAll('textarea[data-c]').forEach(t => { if (saved.c && saved.c[t.dataset.c]) t.value = saved.c[t.dataset.c]; }); } } catch (e) {}
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]');
+    if (b) {
+      const id = b.dataset.id, r = b.dataset.r;
+      st[id] = st[id] === r ? null : r;
+      paint(id);
+      persist();
+      msg('');
+      return;
+    }
+    const p = e.target.closest('[data-replay]');
+    if (p) { const o = p.firstElementChild; const c = o.className; o.className = 'ov'; void o.offsetWidth; o.className = c; }
+  });
+  root.addEventListener('input', () => { persist(); msg(''); });
+
+  function msg(t, bad) { const m = document.getElementById('sb-msg'); m.textContent = t; m.style.color = bad ? 'var(--text-danger,#A32D2D)' : ''; }
+  function label(id) {
+    for (const f of D.fonts) if (f.id === id) return 'Font ' + f.name;
+    for (const c of D.colors) if (c.id === id) return 'Farbe ' + (c.name === c.hex ? c.hex : c.name + ' ' + c.hex);
+    for (const s of D.scenes) for (const v of s.variants) if (v.id === id) return s.beat + ' ' + v.label;
+    return id;
+  }
+  let lastData = null;
+  function build() {
+    const likes = [], dis = [], picks = [], notes = [], comments = {};
+    Object.keys(st).forEach(id => { if (st[id] === 'like') likes.push(label(id)); if (st[id] === 'dis') dis.push(label(id)); if (st[id] === 'pick') picks.push(label(id)); });
+    root.querySelectorAll('textarea[data-c]').forEach(t => { const v = t.value.trim(); if (!v) return; comments[t.dataset.c] = v; const s = D.scenes.find(x => x.id === t.dataset.c); notes.push((s ? s.beat : 'Allgemein') + ': ' + v); });
+    if (!likes.length && !dis.length && !picks.length && !notes.length) return null;
+    const ratings = {}; Object.keys(st).forEach(id => { if (st[id]) ratings[id] = st[id]; });
+    lastData = { title: D.title, ratings, comments };
+    let out = 'STORYBOARD-FEEDBACK: ' + D.title + '\n';
+    if (picks.length) out += '\nGewählt:\n- ' + picks.join('\n- ') + '\n';
+    if (likes.length) out += '\nLike:\n- ' + likes.join('\n- ') + '\n';
+    if (dis.length) out += '\nNicht gut:\n- ' + dis.join('\n- ') + '\n';
+    if (notes.length) out += '\nKommentare:\n- ' + notes.join('\n- ') + '\n';
+    return out + '\nBitte Storyboard überarbeiten oder, wenn alles passt, mit dem Schnitt in Concat starten.';
+  }
+  document.getElementById('sb-send').addEventListener('click', () => {
+    const t = build(); if (!t) return msg('Gib zuerst mindestens ein Like, Nein oder einen Kommentar.', true);
+    if (typeof window.sbSubmit === 'function') { window.sbSubmit(lastData, t).then(() => msg('An Claude gesendet'), () => msg('Senden ging nicht. Nochmal versuchen.', true)); }
+    else if (typeof sendPrompt === 'function') { sendPrompt(t); msg('Gesendet'); }
+    else copy(t, 'Kein Claude-Chat erkannt. Feedback kopiert, in den Chat einfügen.');
+  });
+  document.getElementById('sb-copy').addEventListener('click', () => { const t = build(); if (!t) return msg('Gib zuerst mindestens ein Like, Nein oder einen Kommentar.', true); copy(t, 'Kopiert'); });
+  function copy(t, ok) {
+    const done = () => msg(ok);
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => fallback(t, done)); else fallback(t, done);
+  }
+  function fallback(t, done) { const a = document.createElement('textarea'); a.value = t; root.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) { msg('Kopieren ging nicht. Text unten markieren.', true); } a.remove(); }
+})();
+</script>
