@@ -55,7 +55,16 @@ Prüfe danach:
 - `~/Movies/AI Editing/_tools/storyboard/server.py` existiert.
 - `~/.claude/mcp-adapters/concat-adapter/adapter.py` existiert.
 
-Sag dem Nutzer: Die lizenzierten Asset-Packs (SFX, Film Burns, Light Leaks, Super 8 …) muss er selbst nach `~/Movies/AI Editing/Assets/sound effects/` und `.../video effects/` kopieren. Wenn sie da sind, `asset-index.md` neu schreiben: pro Ordner ein Abschnitt, jede Datei mit Dauer (`ffprobe`), Hinweis ob Video-FX einen Alpha-Kanal haben. Dateien nicht verschieben oder umbenennen.
+### Schritt 3b: Effects-Bibliothek (Sounds und Video-FX)
+
+Die Sound- und Video-Effekte sind lizenziert und nicht im Repo. Erklär dem Nutzer kurz, wofür sie da sind (Whoosh auf Übergängen und Text-Pops, Kamera-Klick auf Uhrzeit-Pops, Meeresrauschen als Atmo, Film Burns und Light Leaks als Overlay) und bitte ihn, seine eigenen Packs abzulegen:
+
+- Sounds nach `~/Movies/AI Editing/Assets/sound effects/<Kategorie>/`
+- Video-FX nach `~/Movies/AI Editing/Assets/video effects/<Kategorie>/`
+
+Hat er noch keine, nenne kostenlose Quellen (Pixabay, Mixkit, freesound.org, Lizenz pro Datei prüfen). Der Schritt darf offen bleiben, das Setup funktioniert auch ohne.
+
+Sobald Dateien da sind: `asset-index.md` neu schreiben. Pro Ordner ein Abschnitt, jede Datei mit Dauer (`ffprobe`), bei Video-FX ob ein Alpha-Kanal da ist (`ffprobe -show_entries stream=pix_fmt`, Alpha bei `yuva*`, `argb`, `rgba`, ProRes 4444). Dateien nicht verschieben oder umbenennen. `workspace/asset-index.md` dient als Formatbeispiel.
 
 ## Schritt 4: HyperFrames
 
@@ -115,7 +124,7 @@ Dann: "Bitte Claude Code neu starten und im Ordner `~/Movies/AI Editing` wieder 
 
 ## Schritt 9: Abschluss
 
-Kurze Tabelle an den Nutzer: Komponente, Status, Version. Offene Punkte (z. B. Assets fehlen noch, Concat nicht installiert) klar nennen. Nichts exportieren, nichts committen.
+Kurze Tabelle an den Nutzer: Komponente, Status, Version. Offene Punkte (z. B. Effects-Bibliothek fehlt noch, Concat nicht installiert) klar nennen. Nichts exportieren, nichts committen.
 
 ## Wenn sich das Setup ändert
 

@@ -4,6 +4,8 @@ Mein Setup, mit dem Claude Code kurze Surf- und Travel-Videos (Reels, TikToks, S
 
 Dieses Repo enthält die Doku, meinen Master-Prompt, die selbstgebauten Tools und Skripte, um das Setup auf einem neuen Mac wieder aufzubauen. **Keine Videos, keine lizenzierten Assets, keine Tokens.**
 
+**Referenz-Edit**, so sieht ein Ergebnis aus diesem Setup aus: [Instagram Reel](https://www.instagram.com/reel/DferjFygIH8/)
+
 > Agent-Einrichtung: Ein Agent (Claude Code o. ä.) richtet das Setup mit [AGENTS.md](AGENTS.md) Schritt für Schritt ein. Einfach im Repo-Ordner `claude` starten und sagen: *"Richte das Setup nach AGENTS.md ein."*
 
 ---
@@ -14,10 +16,9 @@ Dieses Repo enthält die Doku, meinen Master-Prompt, die selbstgebauten Tools un
 2. [Repo-Struktur](#2-repo-struktur)
 3. [Benötigte Software](#3-benötigte-software)
 4. [Einrichtung](#4-einrichtung)
-5. [Der Schnitt-Workflow](#5-der-schnitt-workflow)
+5. [Der Schnitt-Workflow mit Edits](#5-der-schnitt-workflow-mit-edits)
 6. [Bekannte Grenzen und Troubleshooting](#6-bekannte-grenzen-und-troubleshooting)
-7. [Sicherheit](#7-sicherheit)
-8. [Skills und Credits](#8-skills-und-credits)
+7. [Skills und Credits](#7-skills-und-credits)
 
 ---
 
@@ -106,7 +107,7 @@ Stand Dezember 2026, auf meinem Mac geprüft. Basics wie Homebrew, Node.js, Pyth
 | Edits-MCP-Bridge (`metapilot-native`) | – | ~270 Tools für Edits | inoffizielle Bridge, URL + Token aus ihrer Companion-App |
 | **Editor B: Concat** | 0.2.8 getestet | Desktop-Editor mit eingebautem MCP | <https://github.com/jub0t/Concat/releases> |
 
-Die Skills (HyperFrames, /effects) liegen im Repo unter [skills/](skills), siehe [Abschnitt 8](#8-skills-und-credits).
+Die Skills (HyperFrames, /effects) liegen im Repo unter [skills/](skills), siehe [Abschnitt 7](#7-skills-und-credits).
 
 ## 4. Einrichtung
 
@@ -130,9 +131,46 @@ cd ~/Documents/Projects/ai-video-editing-setup
 
 Das legt `~/Movies/AI Editing/` mit `Assets/`, `Projekte/`, `Exports/`, `_tests/`, `_tools/` an, kopiert den Storyboard-Server nach `_tools/storyboard/`, den Concat-Adapter nach `~/.claude/mcp-adapters/concat-adapter/` und `workspace/CLAUDE.md` + `asset-index.md` in den Arbeitsordner. **Bestehende Dateien werden nie überschrieben**, das Skript legt dann eine `.new`-Datei daneben.
 
-Die Asset-Packs (SFX, Film Burns, Light Leaks …) sind lizenziert und nicht im Repo. Sie kommen von Hand nach `~/Movies/AI Editing/Assets/sound effects/` und `.../video effects/`. Danach Claude den `asset-index.md` neu schreiben lassen.
+Danach fehlt nur noch deine eigene Effects-Bibliothek (nächster Schritt).
 
-### 4.3 HyperFrames und /effects
+### 4.3 Eigene Effects-Bibliothek anlegen (Sounds und Video-FX)
+
+Meine Sound- und Video-Effekte sind gekaufte bzw. lizenzierte Packs und deshalb **nicht im Repo**. Du brauchst eine eigene Sammlung. Ohne sie funktioniert alles, nur Sounddesign und Film-Look fallen weg.
+
+**So legst du sie an:**
+
+```
+~/Movies/AI Editing/Assets/
+├── sound effects/
+│   ├── Whooshs/            ← Übergänge, Text-Pops
+│   ├── Camera Sounds/      ← Klick bei Uhrzeit-Pops, Fotos, Freeze-Frames
+│   ├── Ocean Sounds/       ← Atmo unter Wellen- und Strand-Szenen
+│   ├── Impacts/ Drops/ Risers/ Keyboard Typing/ Mechanical/ …
+└── video effects/
+    ├── Film Burns/         ← Übergänge zwischen Szenen
+    ├── Light Leaks/        ← warmer Look bei Sonnenaufgang, Reveals
+    ├── Super 8/ Dirty Film/ Scratch/   ← Retro-Textur für Throwbacks
+```
+
+Ordnernamen sind frei wählbar, Unterordner pro Kategorie helfen Claude beim Aussuchen. Gute kostenlose Quellen: Pixabay, Mixkit, freesound.org (Lizenz pro Datei prüfen).
+
+**So nutzt Claude die Bibliothek:**
+
+1. **Index:** Claude scannt `Assets/` und schreibt `asset-index.md`: jede Datei mit Dauer (`ffprobe`) und ob ein Video-FX einen Alpha-Kanal hat. Den Index liest Claude vor jedem Schnitt, statt jedes Mal die Ordner zu durchsuchen. Prompt dafür:
+
+   ```text
+   Scanne ~/Movies/AI Editing/Assets und schreib asset-index.md neu: ein Abschnitt
+   pro Ordner, jede Datei mit Dauer (ffprobe), bei Video-FX ob ein Alpha-Kanal da ist.
+   Nichts verschieben oder umbenennen.
+   ```
+
+2. **Storyboard:** Pro Szene schlägt Claude eine SFX-Idee aus dem Index vor (z. B. Whoosh auf dem Hook-Text, Kamera-Klick auf "05:30", Meeresrauschen unter den Wellen). Du bestätigst oder streichst sie im Storyboard.
+3. **Schnitt:** Sounds landen auf der Spur `SFX`, leise gemischt. Video-FX haben meist **kein Alpha** und kommen auf eine eigene Overlay-Spur: in Concat mit Blend-Modus **Screen**, in Edits (kein Screen-Modus) als Overlay mit reduzierter Deckkraft oder vorher per ffmpeg (`blend=all_mode=screen`) auf den Clip gerechnet.
+4. **Lernschleife:** Welche Sounds du magst oder ablehnst, schreibt Claude in die Likes/Dislikes im Master-Prompt (bei mir: nur Whoosh, Kamera-Klick, Meer, keine Cinematic-Riser).
+
+Kopiere die Packs nach `~/Movies/AI Editing/Assets/` und lass Claude danach den Index schreiben. `workspace/asset-index.md` im Repo zeigt als Beispiel, wie meiner aussieht.
+
+### 4.4 HyperFrames und /effects
 
 Beide Skills liegen im Repo (ohne Mediendateien). Offizielle Installation, empfohlen, weil sie Updates und Beispiel-Sounds mitbringt:
 
@@ -156,7 +194,7 @@ for s in skills/hyperframes/*/; do cp -R "$s" ~/.claude/skills/; done
 
 Für /effects danach die Python-Abhängigkeiten laut `skills/effects/README.md` installieren (`scripts/setup.sh`, MediaPipe, OpenCV).
 
-### 4.4 MCP-Server registrieren
+### 4.5 MCP-Server registrieren
 
 ```bash
 cp .env.example .env      # dann EDITS_MCP_TOKEN in .env eintragen, .env wird nie committed
@@ -175,7 +213,7 @@ Danach Claude Code neu starten und mit `/mcp` prüfen. Concat muss offen sein un
 
 Für Claude Desktop den `storyboard`- und `concat`-Eintrag analog in `~/Library/Application Support/Claude/claude_desktop_config.json` unter `mcpServers` eintragen.
 
-### 4.5 Smoke-Test
+### 4.6 Smoke-Test
 
 Im Arbeitsordner `claude` starten und:
 
@@ -188,18 +226,38 @@ _tests/ mit einem Titel "HELLO" an. Prüf mit preview_frame und schließ das Pro
 
 ---
 
-## 5. Der Schnitt-Workflow
+## 5. Der Schnitt-Workflow mit Edits
 
-Kurzfassung, die vollständigen Regeln stehen in [workspace/CLAUDE.md](workspace/CLAUDE.md):
+Referenz für das Ergebnis: [dieses Reel](https://www.instagram.com/reel/DferjFygIH8/). Die vollständigen Regeln stehen in [workspace/CLAUDE.md](workspace/CLAUDE.md).
 
-1. **Brief:** Spot, Story, Länge (max. 60 s), Hook, Collab, Format (9:16 oder 16:9, 60 fps).
-2. **Sichten und transkribieren:** `media_probe`, mlx-whisper small mit Wort-Zeitstempeln.
-3. **Schnittplan:** chronologisch (Morgen, Anfahrt kurz, Strand, Boot, Wellen, Wipeout, Outro), Schnitttabelle gegen das Transkript.
-4. **Storyboard** mit `storyboard_show`, Feedback mit `storyboard_wait_feedback` (max. 45 s pro Aufruf, wiederholen).
-5. **Projekt bauen:** jedes Element auf eigener benannter Spur, Captions editierbar, Titel nativ, komplexe Grafiken als transparente HyperFrames- oder /effects-Clips.
-6. **Prüfen** mit `preview_frame`, speichern, schließen, übergeben.
-7. **Export nur auf Zuruf** nach `~/Movies/AI Editing/Exports/`.
-8. **Lernschleife:** Likes/Dislikes aus dem Feedback in `CLAUDE.md` nachtragen.
+```mermaid
+flowchart TD
+    A["Rohmaterial<br/>SSD, iPhone, DJI"] --> B["1 Brief<br/>Spot, Story, Länge, Hook, Format"]
+    B --> C["2 Sichten und transkribieren<br/>ffprobe, mlx-whisper (Wort-Zeitstempel)"]
+    C --> D["3 Schnittplan<br/>chronologisch, Schnitttabelle gegen Transkript"]
+    L[("Assets<br/>Sounds und Video-FX<br/>asset-index.md")] -.-> D
+    D --> E["4 Storyboard im Browser<br/>Standbilder, 2-3 Varianten pro Szene, SFX-Ideen"]
+    E -- "Nein / Kommentare" --> D
+    E -- "Varianten gewählt" --> F["5 Edits-Projekt bauen<br/>über metapilot-native MCP"]
+    F --> G["Rohschnitt + Originalton<br/>Captions Wort für Wort<br/>Titel, Hook, Lower-Thirds"]
+    G --> H["Grafiken: HyperFrames, /effects<br/>Sounds und FX aus Assets"]
+    H --> I["6 Prüfen<br/>Preview-Frames, speichern, schließen"]
+    I --> J["7 Feinschliff in Edits<br/>von Hand"]
+    J -- "Feedback" --> K["Neue Version als eigenes Projekt<br/>Likes/Dislikes in CLAUDE.md"]
+    K --> F
+    J -- "passt" --> M["8 Export<br/>nur auf Zuruf"]
+```
+
+**Die Schritte im Detail:**
+
+1. **Brief:** Ich sage Claude Spot, Story, Länge (max. 60 s), Hook-Idee, Collab und Format (9:16 oder 16:9, 60 fps). Claude fragt nach, was fehlt.
+2. **Sichten und transkribieren:** Claude prüft jeden Clip und transkribiert alles mit Ton mit Wort-Zeitstempeln (mlx-whisper oder die Transkription von Edits). So wird nie ein Wort angeschnitten.
+3. **Schnittplan:** Segmente in logischer Reihenfolge (Morgen, kurze Anfahrt, Strand, Boot, Wellen, Wipeout, Outro), dazu eine Schnitttabelle mit In/Out und erstem/letztem Wort. Sound- und FX-Momente kommen aus `asset-index.md`.
+4. **Storyboard:** Claude öffnet eine lokale Seite mit einem Standbild pro Key Moment und 2 bis 3 Design-Varianten (Text, Motion Graphic, Platzierung, Animation), Font- und Farbvorschau und SFX-Ideen. Ich klicke "Nehmen", "Like" oder "Nein" und schreibe Kommentare. Erst wenn alles gewählt ist, geht es weiter.
+5. **Edits-Projekt bauen:** Über den Edits-MCP legt Claude ein neues Projekt an: Rohschnitt mit Originalton (Talking voll, Atmo leiser, nie stumm), Wort-für-Wort-Captions, native Titel und Hooks, Grafiken aus HyperFrames oder /effects als Overlay, Sounds und Video-FX aus der Bibliothek.
+6. **Prüfen:** Claude kontrolliert Hook, Titel und Grafiken mit Preview-Frames, speichert und schließt das Projekt.
+7. **Feinschliff:** Ich öffne das Projekt in Edits und passe von Hand an. Bei Feedback baut Claude eine neue Version als eigenes Projekt und trägt meine Likes/Dislikes in den Master-Prompt ein. So lernt das Setup meinen Stil.
+8. **Export:** Nur wenn ich es sage, nach `~/Movies/AI Editing/Exports/`. Trending Sounds füge ich direkt in Instagram/TikTok/Edits hinzu.
 
 ---
 
@@ -221,16 +279,7 @@ Kurzfassung, die vollständigen Regeln stehen in [workspace/CLAUDE.md](workspace
 
 ---
 
-## 7. Sicherheit
-
-- **Tokens nie committen.** Der Edits-Token gehört nur in `.env` (gitignored) bzw. in die Claude-Code-Config. Wenn er irgendwo gelandet ist: in der Bridge neu erzeugen und `register-mcp.sh` erneut laufen lassen.
-- Alle lokalen MCP-Server lauschen nur auf `127.0.0.1`.
-- Community-Skills führen Code aus. `SKILL.md` und Skripte vorher lesen.
-- Lizenzierte Musik und SFX gehören nicht ins Repo. Trending Sounds direkt in Instagram/TikTok/Edits hinzufügen.
-
----
-
-## 8. Skills und Credits
+## 7. Skills und Credits
 
 Dieses Setup steht auf der Arbeit anderer. Die Skills in [skills/](skills) sind unveränderte Kopien der Originale, jeweils mit ihrer Lizenz. Mediendateien (Beispiel-Sounds, Vorschaubilder) habe ich weggelassen, die kommen mit der offiziellen Installation.
 
