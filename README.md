@@ -88,6 +88,7 @@ Die Grundideen:
 │   ├── concat-adapter/       ← stdio-Adapter für Concat
 │   └── effects-tweaks/       ← fx_wrap.py (pastel-word ohne Karte, slow-push tiefer)
 ├── skills/
+│   ├── style-onboarding/     ← eigener Skill: Stil mit dem Nutzer erarbeiten + Einführungs-Storyboard
 │   ├── effects/              ← claude-video-effects (MIT), Stand 93140a9
 │   └── hyperframes/          ← HyperFrames-Skills (Apache 2.0), Stand 0.9.19
 └── scripts/
@@ -246,7 +247,22 @@ Für Claude Desktop den `storyboard`- und `concat`-Eintrag analog in `~/Library/
 
 Wichtig: Wenn Claude nach Feedback deine Likes/Dislikes in `CLAUDE.md` nachträgt und du den Prompt in die Projekt-Anweisungen kopiert hast, kopier ihn ab und zu neu hinein. Mit der Verweis-Variante entfällt das.
 
-### 4.7 Smoke-Test
+### 4.7 Stil erarbeiten (Style Onboarding)
+
+Bevor du dein erstes Video schneiden lässt, erarbeitet der Skill [style-onboarding](skills/style-onboarding/SKILL.md) mit dir deinen Look. Installieren:
+
+```bash
+cp -R skills/style-onboarding ~/.claude/skills/style-onboarding
+```
+
+Dann im Claude-Projekt (oder Terminal) sagen: *"Lass uns meinen Stil erarbeiten"* oder `/style-onboarding`. Ablauf:
+
+1. **Kurzes Interview:** Nische, Plattform, Vibe in drei Wörtern, Creator die du magst, Sound-Vorlieben.
+2. **Optional Referenz-Reels:** Leg Videos, die du gut oder schlecht findest, nach `Assets/references/good` und `/bad`. Claude analysiert Hook, Captions, Fonts, Farben, Tempo.
+3. **Stil-Storyboard:** Claude zeigt im Storyboard-Tool [ein Einführungs-Storyboard](skills/style-onboarding/style-intro.storyboard.json) mit 7 Fonts, 8 Farben und 7 Stil-Fragen (Hook, Captions, Ort, Zahlen-Pop, Humor-Label, Action, Outro), je 3 Varianten, auf Wunsch mit Standbildern aus deinem eigenen Material. Du klickst "Nehmen", "Like" oder "Nein".
+4. **Ergebnis:** Claude trägt deinen Look und deine Likes/Dislikes in `CLAUDE.md` ein. Ab dann gilt dieser Stil für jeden Schnitt und wird mit jedem Feedback genauer.
+
+### 4.8 Smoke-Test
 
 Im Claude-Projekt einen neuen Chat starten (oder im Arbeitsordner `claude`) und:
 
@@ -320,6 +336,7 @@ Dieses Setup steht auf der Arbeit anderer. Die Skills in [skills/](skills) sind 
 | --- | --- | --- | --- |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) und seine Skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling`) | HeyGen | Apache 2.0 | `skills/hyperframes/` (+ `LICENSE`) |
 | [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects) (`/effects`, 51 Effekte) | Vibha Ramprakash ([@vibha.in.progress](https://instagram.com/vibha.in.progress)) | MIT, Fonts OFL, Modelle siehe `models/NOTICE.md` | `skills/effects/` |
+| style-onboarding | dieses Repo | – | `skills/style-onboarding/` |
 | [Concat](https://github.com/jub0t/Concat) | jub0t | AGPL-3.0 | nur verlinkt |
 | [mlx-whisper](https://github.com/ml-explore/mlx-examples) | Apple ML Explore | MIT | nur verlinkt |
 | [whisper.cpp](https://github.com/ggerganov/whisper.cpp) | Georgi Gerganov | MIT | nur verlinkt |

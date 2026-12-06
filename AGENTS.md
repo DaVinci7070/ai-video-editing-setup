@@ -133,6 +133,14 @@ Frag den Nutzer, ob er mit der Claude Desktop App arbeiten will (empfohlen, wenn
 3. Den Ordner `~/Movies/AI Editing` als Arbeitsordner des Projekts freigeben.
 4. Einen neuen Chat im Projekt starten und den Smoke-Test aus Schritt 8 dort wiederholen.
 
+## Schritt 8c: Stil erarbeiten
+
+```bash
+mkdir -p ~/.claude/skills && cp -R skills/style-onboarding ~/.claude/skills/style-onboarding
+```
+
+Wenn `~/Movies/AI Editing/CLAUDE.md` noch die neutrale Vorlage mit Platzhaltern in spitzen Klammern ist: dem Nutzer anbieten, jetzt mit dem Skill `style-onboarding` seinen Stil zu erarbeiten (neue Session nötig, damit der Skill geladen ist). Erst danach das erste echte Video schneiden.
+
 ## Schritt 9: Abschluss
 
 Kurze Tabelle an den Nutzer: Komponente, Status, Version. Offene Punkte (z. B. Effects-Bibliothek fehlt noch, Concat nicht installiert) klar nennen. Nichts exportieren, nichts committen.

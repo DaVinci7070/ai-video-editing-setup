@@ -1,0 +1,467 @@
+{
+  "title": "Style Onboarding",
+  "format": "9:16",
+  "fonts": [
+    {
+      "name": "Archivo Black",
+      "sample": "DAWN PATROL",
+      "role": "bold, sportlich"
+    },
+    {
+      "name": "Anton",
+      "sample": "DAWN PATROL",
+      "role": "schmal, laut"
+    },
+    {
+      "name": "Bebas Neue",
+      "sample": "DAWN PATROL",
+      "role": "clean, cineastisch"
+    },
+    {
+      "name": "Permanent Marker",
+      "sample": "dawn patrol",
+      "role": "handgeschrieben, verspielt"
+    },
+    {
+      "name": "Fraunces",
+      "css": "'Fraunces'",
+      "sample": "Dawn Patrol",
+      "role": "Serif kursiv, editorial"
+    },
+    {
+      "name": "Courier Prime",
+      "sample": "dawn patrol",
+      "role": "Schreibmaschine, Vlog-Tagebuch"
+    },
+    {
+      "name": "Inter",
+      "sample": "Dawn patrol",
+      "role": "neutral, modern"
+    }
+  ],
+  "colors": [
+    {
+      "hex": "#FFD400",
+      "name": "Sonnengelb",
+      "role": "Akzent"
+    },
+    {
+      "hex": "#2F6BFF",
+      "name": "Hibiskus-Blau",
+      "role": "Akzent"
+    },
+    {
+      "hex": "#FF6B4A",
+      "name": "Koralle",
+      "role": "Akzent"
+    },
+    {
+      "hex": "#FF3EA5",
+      "name": "Neon-Pink",
+      "role": "Akzent"
+    },
+    {
+      "hex": "#39FF88",
+      "name": "Neon-Grün",
+      "role": "Akzent"
+    },
+    {
+      "hex": "#F4E9D8",
+      "name": "Sand",
+      "role": "Akzent, ruhig"
+    },
+    {
+      "hex": "#FFFFFF",
+      "name": "Weiß",
+      "role": "Grundtext"
+    },
+    {
+      "hex": "#111111",
+      "name": "Schwarz",
+      "role": "Kontur/Schatten"
+    }
+  ],
+  "scenes": [
+    {
+      "time": "0:00",
+      "beat": "Hook (Text)",
+      "description": "Die ersten 1-2 Sekunden. Welcher Hook-Look passt zu dir?",
+      "bg": "#0C447C",
+      "sfx": "Whoosh beim Einblenden",
+      "variants": [
+        {
+          "label": "Größen-Hierarchie",
+          "description": "Wichtiger Teil doppelt so groß, Rest klein",
+          "font": "Archivo Black",
+          "color": "#FFFFFF",
+          "accent": "#FFD400",
+          "size": 34,
+          "y": 38,
+          "anim": "punch",
+          "lines": [
+            "I SURFED",
+            "*LOMBOK*",
+            "AT 5AM"
+          ],
+          "how": "Editor-Titel + Keyframes"
+        },
+        {
+          "label": "Handgeschrieben",
+          "description": "Persönlich, verspielt",
+          "font": "Permanent Marker",
+          "color": "#FFFFFF",
+          "accent": "#FF6B4A",
+          "size": 28,
+          "y": 40,
+          "anim": "pop",
+          "lines": [
+            "my first *barrel*",
+            "(kind of)"
+          ],
+          "how": "Editor-Titel"
+        },
+        {
+          "label": "Editorial",
+          "description": "Ruhige Serif, wirkt hochwertig",
+          "font": "Fraunces",
+          "color": "#FFFFFF",
+          "accent": "#F4E9D8",
+          "size": 26,
+          "y": 42,
+          "anim": "fade",
+          "lines": [
+            "Three days.",
+            "*One wave.*"
+          ],
+          "how": "Editor-Titel"
+        },
+        {
+          "label": "Wort hinter dem Kopf",
+          "description": "Großes Wort hinter der Person (backdrop-word)",
+          "font": "Anton",
+          "color": "#FFFFFF",
+          "accent": "#FFD400",
+          "size": 48,
+          "y": 30,
+          "anim": "slide",
+          "lines": [
+            "*LOMBOK*"
+          ],
+          "how": "/effects backdrop-word"
+        }
+      ]
+    },
+    {
+      "time": "0:03",
+      "beat": "Captions",
+      "description": "Untertitel beim Sprechen. Position und Highlight.",
+      "bg": "#085041",
+      "sfx": "keiner",
+      "variants": [
+        {
+          "label": "Wort für Wort, gelb",
+          "description": "Aktives Wort farbig, Rest weiß, unten-mittig",
+          "font": "Archivo Black",
+          "color": "#FFFFFF",
+          "accent": "#FFD400",
+          "size": 20,
+          "y": 70,
+          "anim": "pop",
+          "lines": [
+            "THIS IS *THE* SPOT"
+          ],
+          "how": "Editor-Captions"
+        },
+        {
+          "label": "Ganze Zeile, clean",
+          "description": "Ruhig, kein Highlight",
+          "font": "Inter",
+          "color": "#FFFFFF",
+          "accent": "#FFFFFF",
+          "size": 16,
+          "y": 75,
+          "anim": "fade",
+          "lines": [
+            "This is the spot"
+          ],
+          "how": "Editor-Captions"
+        },
+        {
+          "label": "Box-Highlight",
+          "description": "Aktives Wort auf farbiger Box",
+          "font": "Anton",
+          "color": "#FFFFFF",
+          "accent": "#FF3EA5",
+          "size": 22,
+          "y": 68,
+          "anim": "pop",
+          "lines": [
+            "THIS IS *THE* SPOT"
+          ],
+          "how": "Editor-Captions oder HyperFrames-Caption-Block",
+          "plate": "#FF3EA5"
+        }
+      ]
+    },
+    {
+      "time": "0:06",
+      "beat": "Ort / Lower-Third",
+      "description": "Wo sind wir? Location einblenden.",
+      "bg": "#3B2F2A",
+      "sfx": "Kamera-Klick",
+      "variants": [
+        {
+          "label": "Pin + Ortsname",
+          "description": "Kleines Pin-Icon, Ort groß, Land klein",
+          "font": "Archivo Black",
+          "color": "#FFFFFF",
+          "accent": "#FFD400",
+          "size": 20,
+          "y": 82,
+          "anim": "slide",
+          "lines": [
+            "📍 *TANJUNG AN*",
+            "LOMBOK, INDONESIA"
+          ],
+          "how": "Editor-Titel"
+        },
+        {
+          "label": "Schreibmaschine",
+          "description": "Tippt sich ein, Tagebuch-Gefühl",
+          "font": "Courier Prime",
+          "color": "#FFFFFF",
+          "accent": "#F4E9D8",
+          "size": 16,
+          "y": 84,
+          "anim": "wipe",
+          "lines": [
+            "day 3 — *tanjung an*"
+          ],
+          "how": "Editor-Titel + Tipp-Sound"
+        },
+        {
+          "label": "Riesig im Bild",
+          "description": "Ortsname füllt das Bild kurz",
+          "font": "Bebas Neue",
+          "color": "#FFFFFF",
+          "accent": "#2F6BFF",
+          "size": 54,
+          "y": 45,
+          "anim": "punch",
+          "lines": [
+            "*LOMBOK*"
+          ],
+          "how": "Editor-Titel"
+        }
+      ]
+    },
+    {
+      "time": "0:09",
+      "beat": "Uhrzeit / Fakten-Pop",
+      "description": "Zahlen, Uhrzeit, Preise groß zeigen.",
+      "bg": "#1F1F3A",
+      "sfx": "Kamera-Klick",
+      "variants": [
+        {
+          "label": "Großer Pop",
+          "description": "Zahl groß in Akzentfarbe, kleine Zeile darunter",
+          "font": "Archivo Black",
+          "color": "#FFFFFF",
+          "accent": "#FFD400",
+          "size": 46,
+          "y": 40,
+          "anim": "punch",
+          "lines": [
+            "*05:30*",
+            "alarm. no regrets."
+          ],
+          "how": "Editor-Titel"
+        },
+        {
+          "label": "Quittung",
+          "description": "Preis als Kassenbon (the-bill)",
+          "font": "Courier Prime",
+          "color": "#111111",
+          "accent": "#111111",
+          "size": 14,
+          "y": 45,
+          "anim": "slide",
+          "lines": [
+            "SURF LESSON  *150K IDR*",
+            "= 9 EUR"
+          ],
+          "how": "/effects the-bill",
+          "plate": "#F4E9D8"
+        },
+        {
+          "label": "Kein Pop",
+          "description": "Nur Captions, keine Extra-Texte",
+          "font": "Inter",
+          "color": "#FFFFFF",
+          "accent": "#FFFFFF",
+          "size": 14,
+          "y": 75,
+          "anim": "fade",
+          "lines": [
+            "(nur gesprochen)"
+          ],
+          "how": "–"
+        }
+      ]
+    },
+    {
+      "time": "0:15",
+      "beat": "Humor-Label",
+      "description": "Kleine Witz-Labels über Situationen.",
+      "bg": "#5A3A1A",
+      "sfx": "Whoosh",
+      "variants": [
+        {
+          "label": "Witz-Label",
+          "description": "Kurzer, trockener Kommentar",
+          "font": "Archivo Black",
+          "color": "#FFFFFF",
+          "accent": "#FFD400",
+          "size": 20,
+          "y": 25,
+          "anim": "pop",
+          "lines": [
+            "LOCAL *WELCOME COMMITTEE*"
+          ],
+          "how": "Editor-Titel"
+        },
+        {
+          "label": "Handschrift-Notiz",
+          "description": "Wie mit Marker draufgeschrieben",
+          "font": "Permanent Marker",
+          "color": "#FF6B4A",
+          "accent": "#FF6B4A",
+          "size": 22,
+          "y": 28,
+          "anim": "pop",
+          "lines": [
+            "very serious surf prep"
+          ],
+          "how": "Editor-Titel"
+        },
+        {
+          "label": "Kein Humor-Text",
+          "description": "Bild spricht für sich",
+          "font": "Inter",
+          "color": "#FFFFFF",
+          "accent": "#FFFFFF",
+          "size": 14,
+          "y": 75,
+          "anim": "fade",
+          "lines": [
+            "–"
+          ],
+          "how": "–"
+        }
+      ]
+    },
+    {
+      "time": "0:20",
+      "beat": "Wellen / Action",
+      "description": "Wie sollen Action-Szenen aussehen?",
+      "bg": "#0B3D5C",
+      "sfx": "Meer + Whoosh",
+      "variants": [
+        {
+          "label": "Speed-Ramps im Beat",
+          "description": "Ohne Grafik, nur Schnitt und Tempo",
+          "font": "Inter",
+          "color": "#FFFFFF",
+          "accent": "#FFFFFF",
+          "size": 14,
+          "y": 85,
+          "anim": "fade",
+          "lines": [
+            "(Speed-Ramp)"
+          ],
+          "how": "Schnitt im Editor"
+        },
+        {
+          "label": "Slow-Push beim Reveal",
+          "description": "Langsamer Zoom auf den besten Moment",
+          "font": "Inter",
+          "color": "#FFFFFF",
+          "accent": "#FFFFFF",
+          "size": 14,
+          "y": 85,
+          "anim": "fade",
+          "lines": [
+            "(slow-push)"
+          ],
+          "how": "/effects slow-push"
+        },
+        {
+          "label": "Film-Look",
+          "description": "Film Burns / Light Leaks als Übergang",
+          "font": "Inter",
+          "color": "#FFFFFF",
+          "accent": "#FFFFFF",
+          "size": 14,
+          "y": 85,
+          "anim": "fade",
+          "lines": [
+            "(film burn)"
+          ],
+          "how": "Video-FX aus Assets, Blend Screen"
+        }
+      ]
+    },
+    {
+      "time": "0:40",
+      "beat": "Outro / CTA",
+      "description": "Wie endet das Video?",
+      "bg": "#2C2C2A",
+      "sfx": "Whoosh",
+      "variants": [
+        {
+          "label": "Slide unten",
+          "description": "Follow-Zeile schiebt sich von unten rein",
+          "font": "Archivo Black",
+          "color": "#FFFFFF",
+          "accent": "#FFD400",
+          "size": 20,
+          "y": 82,
+          "anim": "slide",
+          "lines": [
+            "FOLLOW FOR *MORE WAVES*"
+          ],
+          "how": "Editor-Titel"
+        },
+        {
+          "label": "Follow-Button",
+          "description": "Animierter Button wird angetippt (tap)",
+          "font": "Inter",
+          "color": "#FFFFFF",
+          "accent": "#2F6BFF",
+          "size": 18,
+          "y": 70,
+          "anim": "pop",
+          "lines": [
+            "*Follow*"
+          ],
+          "how": "/effects tap"
+        },
+        {
+          "label": "Frage an die Community",
+          "description": "Kommentare anregen",
+          "font": "Fraunces",
+          "color": "#FFFFFF",
+          "accent": "#F4E9D8",
+          "size": 22,
+          "y": 45,
+          "anim": "fade",
+          "lines": [
+            "Where should I",
+            "*surf next?*"
+          ],
+          "how": "Editor-Titel"
+        }
+      ]
+    }
+  ]
+}

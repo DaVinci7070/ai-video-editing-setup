@@ -88,6 +88,7 @@ The core ideas:
 │   ├── concat-adapter/       ← stdio adapter for Concat
 │   └── effects-tweaks/       ← fx_wrap.py (pastel-word without card, slow-push anchored lower)
 ├── skills/
+│   ├── style-onboarding/     ← own skill: work out the user's style + intro storyboard
 │   ├── effects/              ← claude-video-effects (MIT), commit 93140a9
 │   └── hyperframes/          ← HyperFrames skills (Apache 2.0), version 0.9.19
 └── scripts/
@@ -250,7 +251,24 @@ For Claude Desktop's Chat side, add the `storyboard` and `concat` entries the sa
 
 Note: if you pasted the full prompt into the project instructions, Claude's updates to the likes/dislikes in `CLAUDE.md` won't show up there automatically. Paste it again now and then, or use the pointer instead.
 
-### 4.7 Smoke test
+### 4.7 Find your style (style onboarding)
+
+Before your first edit, the [style-onboarding](skills/style-onboarding/SKILL.md) skill works out your look with you. Install:
+
+```bash
+cp -R skills/style-onboarding ~/.claude/skills/style-onboarding
+```
+
+Then say in the Claude project (or terminal): *"Let's work out my style"* or `/style-onboarding`. How it works:
+
+1. **Short interview:** niche, platform, vibe in three words, creators you like, sound preferences.
+2. **Optional reference reels:** put videos you like or dislike into `Assets/references/good` and `/bad`. Claude analyzes hook, captions, fonts, colors, pacing.
+3. **Style storyboard:** Claude shows [an intro storyboard](skills/style-onboarding/style-intro.storyboard.json) in the storyboard tool with 7 fonts, 8 colors and 7 style questions (hook, captions, location, number pop, joke label, action, outro), 3 variants each, optionally on stills from your own footage. You click "Take", "Like" or "No".
+4. **Result:** Claude writes your look and your likes/dislikes into `CLAUDE.md`. From then on that style applies to every edit and gets sharper with every round of feedback.
+
+The skill and storyboard are in German; Claude adapts the texts to your language.
+
+### 4.8 Smoke test
 
 Start a new chat in the Claude project (or run `claude` in the workspace) and say:
 
@@ -324,6 +342,7 @@ This setup is built on other people's work. The skills in [skills/](skills) are 
 | --- | --- | --- | --- |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) and its skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling`) | HeyGen | Apache 2.0 | `skills/hyperframes/` (+ `LICENSE`) |
 | [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects) (`/effects`, 51 effects) | Vibha Ramprakash ([@vibha.in.progress](https://instagram.com/vibha.in.progress)) | MIT, fonts OFL, models see `models/NOTICE.md` | `skills/effects/` |
+| style-onboarding | this repo | – | `skills/style-onboarding/` |
 | [Concat](https://github.com/jub0t/Concat) | jub0t | AGPL-3.0 | linked only |
 | [mlx-whisper](https://github.com/ml-explore/mlx-examples) | Apple ML Explore | MIT | linked only |
 | [whisper.cpp](https://github.com/ggerganov/whisper.cpp) | Georgi Gerganov | MIT | linked only |
