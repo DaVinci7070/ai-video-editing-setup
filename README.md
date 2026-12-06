@@ -23,6 +23,7 @@ Ich arbeite dabei hauptsächlich in der **Claude Desktop App**: ein Projekt mit 
 5. [Der Schnitt-Workflow mit Edits](#5-der-schnitt-workflow-mit-edits)
 6. [Bekannte Grenzen und Troubleshooting](#6-bekannte-grenzen-und-troubleshooting)
 7. [Skills und Credits](#7-skills-und-credits)
+8. [Lizenz](#lizenz)
 
 ---
 
@@ -336,10 +337,18 @@ Dieses Setup steht auf der Arbeit anderer. Die Skills in [skills/](skills) sind 
 | --- | --- | --- | --- |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) und seine Skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling`) | HeyGen | Apache 2.0 | `skills/hyperframes/` (+ `LICENSE`) |
 | [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects) (`/effects`, 51 Effekte) | Vibha Ramprakash ([@vibha.in.progress](https://instagram.com/vibha.in.progress)) | MIT, Fonts OFL, Modelle siehe `models/NOTICE.md` | `skills/effects/` |
-| style-onboarding | dieses Repo | – | `skills/style-onboarding/` |
+| style-onboarding | dieses Repo | MIT + Commons Clause | `skills/style-onboarding/` |
 | [Concat](https://github.com/jub0t/Concat) | jub0t | AGPL-3.0 | nur verlinkt |
 | [mlx-whisper](https://github.com/ml-explore/mlx-examples) | Apple ML Explore | MIT | nur verlinkt |
 | [whisper.cpp](https://github.com/ggerganov/whisper.cpp) | Georgi Gerganov | MIT | nur verlinkt |
 | [Claude Code](https://claude.com/claude-code) | Anthropic | – | nur verlinkt |
 
 Danke an alle! Wenn du die Skills nutzt, gib den Originalen einen Stern.
+
+---
+
+## Lizenz
+
+**Frei nutzbar, aber nicht verkaufbar.** Du darfst das Setup nutzen, anpassen, weitergeben und damit auch Geld verdienen, z. B. mit Videos, die du damit schneidest, oder als Creator-Agentur für eigene Kunden. Was nicht erlaubt ist: das Setup selbst (oder einen nur leicht veränderten Ableger) als Produkt, Kurs, Template-Paket oder Bezahl-Download zu verkaufen.
+
+Rechtlich: [MIT mit Commons Clause](LICENSE). Die Skills in `skills/hyperframes/` und `skills/effects/` behalten ihre eigenen Lizenzen (Apache 2.0 bzw. MIT).

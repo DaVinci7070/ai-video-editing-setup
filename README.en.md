@@ -23,6 +23,7 @@ I mainly work in the **Claude Desktop app**: one project with my master prompt a
 5. [The edit workflow with Edits](#5-the-edit-workflow-with-edits)
 6. [Known limits and troubleshooting](#6-known-limits-and-troubleshooting)
 7. [Skills and credits](#7-skills-and-credits)
+8. [License](#license)
 
 ---
 
@@ -342,10 +343,18 @@ This setup is built on other people's work. The skills in [skills/](skills) are 
 | --- | --- | --- | --- |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) and its skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling`) | HeyGen | Apache 2.0 | `skills/hyperframes/` (+ `LICENSE`) |
 | [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects) (`/effects`, 51 effects) | Vibha Ramprakash ([@vibha.in.progress](https://instagram.com/vibha.in.progress)) | MIT, fonts OFL, models see `models/NOTICE.md` | `skills/effects/` |
-| style-onboarding | this repo | – | `skills/style-onboarding/` |
+| style-onboarding | this repo | MIT + Commons Clause | `skills/style-onboarding/` |
 | [Concat](https://github.com/jub0t/Concat) | jub0t | AGPL-3.0 | linked only |
 | [mlx-whisper](https://github.com/ml-explore/mlx-examples) | Apple ML Explore | MIT | linked only |
 | [whisper.cpp](https://github.com/ggerganov/whisper.cpp) | Georgi Gerganov | MIT | linked only |
 | [Claude Code](https://claude.com/claude-code) | Anthropic | – | linked only |
 
 Thanks to all of them! If you use the skills, give the originals a star.
+
+---
+
+## License
+
+**Free to use, not for sale.** You may use, adapt and share this setup, and make money with it, e.g. with videos you edit using it, or as a creator agency for your own clients. What's not allowed: selling the setup itself (or a lightly modified copy) as a product, course, template pack or paid download.
+
+Legally: [MIT with Commons Clause](LICENSE). The skills in `skills/hyperframes/` and `skills/effects/` keep their own licenses (Apache 2.0 and MIT).
